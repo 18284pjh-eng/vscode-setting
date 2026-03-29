@@ -1,0 +1,101 @@
+{
+    "editor.minimap.enabled": false,
+    "files.trimTrailingWhitespace": true,
+    "python.defaultInterpreterPath": "d:\\mingw-w64\\ucrt64\\bin\\python.exe",
+    "claudeCode.preferredLocation": "panel",
+    "chat.mcp.gallery.enabled": true,
+    "chat.viewSessions.orientation": "stacked",
+
+    // ==========================================
+    //  VSCodeVim: 基础设定
+    // ==========================================
+    "vim.leader": "<space>",
+    "vim.useSystemClipboard": true,
+    "vim.hlsearch": true,
+    "vim.insertModeKeyBindings": [
+      {
+        "before": ["j", "k"],
+        "after": ["<Esc>"]
+      }
+    ],
+
+    // ==========================================
+    //  字体与连字设置
+    // ==========================================
+
+    // 1. 设置主字体为你刚刚安装的字体，后面加上备用字体和系统的等宽声明
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', Consolas, 'Courier New', monospace",
+
+    // 2. 调整到一个让你眼睛舒服的字号
+    "editor.fontSize": 15,
+
+    // 3. 开启字体连字特性（如果你的字体支持，比如 FiraCode 或 JetBrainsMono）
+    "editor.fontLigatures": true,
+
+    // 4. 设置终端的字体（非常重要！Lazygit 里的图标全靠它）
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font'",
+
+    "terminal.integrated.defaultLocation": "view",
+
+    // ==========================================
+    //  关键：将空格键的后续控制权交给 Which Key
+    // ==========================================
+    // "editor.cursorSmoothCaretAnimation": "on", // 开启光标丝滑移动动画 (极其类似现代 Neovim UI)
+    // 1. 开启“相对行号” (Vim 玩家的灵魂)
+    "editor.lineNumbers": "relative",
+
+    // 2. 开启“十字准星”
+    // "editor.renderLineHighlight": "all",
+    "workbench.colorCustomizations": {
+        "editor.lineHighlightBackground": "#ffffff15",
+    },
+
+    // 3. 柔和地高亮当前光标所在的“缩进层级” (非常适合 Python 和 C 的代码块)
+    "editor.guides.highlightActiveIndentation": true,
+
+    "vim.normalModeKeyBindingsNonRecursive": [
+      // 保留不需要按空格的独立快捷键
+      {
+        "before": ["<S-h>"],
+        "commands": ["workbench.action.previousEditor"]
+      },
+      {
+        "before": ["<S-l>"],
+        "commands": ["workbench.action.nextEditor"]
+      },
+      {
+            "type": "normal",
+            "cursor": "block"          // 普通模式 (Normal): 稳重的实心方块
+       },
+       {
+            "type": "insert",
+            "cursor": "line"           // 插入模式 (Insert): 经典的竖线
+       },
+       {
+            "type": "replace",
+            "cursor": "underline"      // 替换模式 (Replace): 底部下划线
+       },
+       {
+            "type": "visual",
+            "cursor": "block-outline"  // 可视模式 (Visual): 空心方块，防止遮挡选中的代码
+       },
+       {
+            "type": "visualblock",
+            "cursor": "block-outline"  // 块可视模式 (Visual Block): 同样使用空心方块
+       }
+    ],
+
+    // 解决 VS Code 原生快捷键冲突
+    "vim.handleKeys": {
+      "<C-p>": false,
+      "<C-f>": false,
+      "<C-c>": false,
+      "<C-v>": false,
+      "<C-h>": false,
+      "<C-j>": false,
+      "<C-k>": false,
+      "<C-l>": false
+    },
+
+    "workbench.colorTheme": "lazyvim theme",
+}

@@ -1,0 +1,193 @@
+// Place your key bindings in this file to override the defaults
+[
+    // --- 禁用 VS Code 原生侧边栏快捷键，改用 Space+e / Space+s+g ---
+    {
+        "key": "ctrl+shift+e",
+        "command": "-workbench.view.explorer"
+    },
+    {
+        "key": "ctrl+shift+f",
+        "command": "-workbench.view.search"
+    },
+    {
+        "key": "ctrl+shift+f",
+        "command": "-workbench.action.findInFiles"
+    },
+    // --- 禁用 Ctrl+J 的默认行为（togglePanel），防止跳入底部 panel ---
+    {
+        "key": "ctrl+j",
+        "command": "-workbench.action.togglePanel"
+    },
+    // --- 全局窗口左右穿梭 (Ctrl+H/L)，上下穿梭 (Ctrl+J/K)，只在 editor group 间跳转，不进 panel ---
+    {
+        "key": "ctrl+h",
+        "command": "workbench.action.navigateLeft",
+        "when": "!inQuickOpen"
+    },
+    {
+        "key": "ctrl+l",
+        "command": "workbench.action.navigateRight",
+        "when": "!inQuickOpen"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "workbench.action.focusBelowGroup",
+        "when": "!inQuickOpen"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.focusAboveGroup",
+        "when": "!inQuickOpen"
+    },
+    // 1. 遇到焦点丢失，按 Esc 瞬间强制回到代码区 (逃生键)
+    {
+        "key": "escape",
+        "command": "workbench.action.focusActiveEditorGroup",
+        "when": "terminalFocus"
+    },
+    // 2. 当面板【隐藏】时：按 alt+m 呼出并直接最大化
+    {
+        "key": "alt+m",
+        "command": "workbench.action.toggleMaximizedPanel",
+        "when": "!panelVisible"
+    },
+    // 3. 当面板【显示且焦点在终端】时：按 alt+m 隐藏面板
+    {
+        "key": "alt+m",
+        "command": "workbench.action.togglePanel",
+        "when": "panelVisible && terminalFocus"
+    },
+    // 4. 当面板【显示但焦点在代码】时：按 alt+m 隐藏面板
+    {
+        "key": "alt+m",
+        "command": "workbench.action.togglePanel",
+        "when": "panelVisible && !terminalFocus"
+    },
+  // --- 标签页切换 Shift+H/L（覆盖代码区外的场景，如侧边栏） ---
+    {
+        "key": "shift+h",
+        "command": "workbench.action.previousEditor",
+        "when": "(!editorTextFocus || vim.mode == 'Normal') && !inQuickOpen"
+    },
+    {
+        "key": "shift+l",
+        "command": "workbench.action.nextEditor",
+        "when": "(!editorTextFocus || vim.mode == 'Normal') && !inQuickOpen"
+    },
+    // --- 编辑区 Normal 模式下的 Space 快捷键（分屏、搜索、Git、Buffer）---
+    // 分屏
+    {
+        "key": "space shift+\\",
+        "command": "workbench.action.splitEditorRight",
+        "when": "editorTextFocus && vim.mode == 'Normal' && !inQuickOpen"
+    },
+    {
+        "key": "space -",
+        "command": "workbench.action.splitEditorDown",
+        "when": "editorTextFocus && vim.mode == 'Normal' && !inQuickOpen"
+    },
+    // 全局搜索
+    {
+        "key": "space s g",
+        "command": "workbench.action.findInFiles",
+        "when": "editorTextFocus && vim.mode == 'Normal' && !inQuickOpen"
+    },
+    // Git
+    {
+        "key": "space g g",
+        "command": "lazygit.openLazygit",
+        "when": "editorTextFocus && vim.mode == 'Normal' && !inQuickOpen"
+    },
+    // Buffer
+    {
+        "key": "space b d",
+        "command": "workbench.action.closeActiveEditor",
+        "when": "editorTextFocus && vim.mode == 'Normal' && !inQuickOpen"
+    },
+    // 侧边栏已打开 → 关闭（编辑区 Normal 模式）
+    {
+        "key": "space e",
+        "command": "workbench.action.toggleSidebarVisibility",
+        "when": "sideBarVisible && editorTextFocus && vim.mode == 'Normal' && !inQuickOpen"
+    },
+    // 侧边栏已关闭 → 打开 Explorer（编辑区 Normal 模式）
+    {
+        "key": "space e",
+        "command": "workbench.files.action.focusFilesExplorer",
+        "when": "!sideBarVisible && editorTextFocus && vim.mode == 'Normal' && !inQuickOpen"
+    },
+    // 侧边栏已打开 → 关闭（焦点在侧边栏或其他非编辑区）
+    {
+        "key": "space e",
+        "command": "workbench.action.toggleSidebarVisibility",
+        "when": "sideBarVisible && !editorTextFocus && !inQuickOpen"
+    },
+    // 侧边栏已关闭 → 打开 Explorer（焦点在其他非编辑区）
+    {
+        "key": "space e",
+        "command": "workbench.files.action.focusFilesExplorer",
+        "when": "!sideBarVisible && !editorTextFocus && !inQuickOpen"
+    },
+    // Quick Open (Ctrl+P / Ctrl+Shift+P) 中的导航
+    {
+        "key": "ctrl+j",
+        "command": "workbench.action.quickOpenSelectNext",
+        "when": "inQuickOpen"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.quickOpenSelectPrevious",
+        "when": "inQuickOpen"
+    },
+    // 全局搜索面板 (Space+s+g) 的结果列表导航
+    // 情况A：焦点在输入框 → 先跳到下一结果，再立刻拉回搜索面板焦点
+    {
+        "key": "ctrl+j",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "search.action.focusNextSearchResult",
+                "workbench.action.focusSideBar"
+            ]
+        },
+        "when": "searchViewletFocus && !listFocus && !inSearchEditor"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "search.action.focusPreviousSearchResult",
+                "workbench.action.focusSideBar"
+            ]
+        },
+        "when": "searchViewletFocus && !listFocus && !inSearchEditor"
+    },
+    // 情况B：焦点已在结果列表，继续上下移动
+    {
+        "key": "ctrl+j",
+        "command": "list.focusDown",
+        "when": "searchViewletFocus && listFocus && !inSearchEditor"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "list.focusUp",
+        "when": "searchViewletFocus && listFocus && !inSearchEditor"
+    },
+    // 搜索编辑器内部（Search Editor 标签页）的结果导航
+    {
+        "key": "ctrl+j",
+        "command": "findInputFocusOnReplace",
+        "when": "inSearchEditor"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "editor.action.nextMatchFindAction",
+        "when": "inSearchEditor && !findInputFocused"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "editor.action.previousMatchFindAction",
+        "when": "inSearchEditor && !findInputFocused"
+    }
+]
